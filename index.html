@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iqbal Mantam: Aplikasi untuk UMKM dan Logistik</title>
     <meta name="description" content="Aplikasi bisnis siap pakai untuk UMKM dan dashboard custom untuk gudang dan logistik. Portfolio Iqbal Mantam: 22 aplikasi.">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#1B2559">
     <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://iqbalmantam.github.io/portfolio/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231f4fbf'/%3E%3Crect x='10' y='48' width='44' height='6' fill='%23e8590c'/%3E%3Ctext x='32' y='39' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EIM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231b2559'/%3E%3Crect x='10' y='8' width='44' height='48' fill='white'/%3E%3Ctext x='32' y='36' font-family='Arial,sans-serif' font-weight='700' font-size='24' text-anchor='middle' fill='%231b2559'%3EIM%3C/text%3E%3Crect x='16' y='43' width='32' height='6' fill='%23b3261e'/%3E%3C/svg%3E">
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
@@ -22,242 +22,328 @@
     <meta name="twitter:title" content="Iqbal Mantam: Aplikasi untuk UMKM dan Logistik">
     <meta name="twitter:description" content="Aplikasi bisnis siap pakai untuk UMKM dan dashboard custom untuk gudang dan logistik. Portfolio Iqbal Mantam: 22 aplikasi.">
     <meta name="twitter:image" content="https://iqbalmantam.github.io/portfolio/og-image.png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: { beton: '#EEF0F2', tinta: '#14213D', redup: '#4A5568', rak: '#1F4FBF', balok: '#E8590C', garis: '#D5DAE1', wa: '#12733F' },
-                    fontFamily: { sans: ['Barlow', 'sans-serif'], display: ['Barlow Semi Condensed', 'Barlow', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts & Lucide Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@0.525.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Narrow:wght@700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Barlow', sans-serif; background-color: #EEF0F2; color: #14213D; }
-        h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif; text-wrap: balance; }
-        :focus-visible { outline: 3px solid #1F4FBF; outline-offset: 2px; }
-        html { color-scheme: light; scroll-behavior: smooth; }
-        button, a[href] { cursor: pointer; }
-        #category-tabs { scrollbar-width: none; -ms-overflow-style: none; }
-        #category-tabs::-webkit-scrollbar { display: none; }
-        @media (max-width: 767px) { #category-tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); } }
+        :root { --meja: #AEB9B4; --tinta: #1B2559; --teks: #16181D; --redup: #454D66; --garis: #C6CBDD; --pink: #F4BFCD; --kuning: #F7E27E; --biru: #BFD4F4; --cap: #B3261E; --wa: #12733F; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body { min-height: 100vh; display: flex; flex-direction: column; background: var(--meja); color: var(--tinta); font: 400 16px/1.5 Archivo, system-ui, sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Archivo Narrow', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+        h2 { font-size: 2rem; }
+        a { color: inherit; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        button, input { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; }
+        .ikon { width: 20px; height: 20px; flex: none; }
+        .tik { font-family: 'Courier Prime', 'Courier New', monospace; color: var(--teks); }
+        :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+        .atas :focus-visible, footer :focus-visible { outline-color: var(--kuning); }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .hidden { display: none !important; }
+        .overflow-hidden { overflow: hidden; }
+        .lewati { position: fixed; left: 12px; top: -80px; z-index: 60; background: #fff; border: 2px solid var(--tinta); border-radius: 3px; padding: 12px 16px; font-weight: 600; }
+        .lewati:focus { top: 12px; }
+        .wadah { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 12px; padding-right: 12px; }
 
-        /* Rak gudang: tiang biru berlubang, balok oranye, garis lantai kuning */
-        .rack { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-right: 10px; border-bottom: 6px solid #F5B700; }
-        .rack::after, .slot::before { content: ''; position: absolute; top: 0; bottom: 0; width: 10px; background: radial-gradient(circle, #EEF0F2 1.5px, transparent 2px) 0 0 / 10px 14px, #1F4FBF; }
-        .rack::after { right: 0; }
-        .slot { position: relative; display: flex; flex-direction: column; padding: 16px 0 14px 10px; color: #14213D; }
-        .slot::before { left: 0; }
-        .pallet { display: block; margin: 0 14px; background: #fff; border: 1px solid #B9C1CD; border-bottom: 0; padding: 4px 4px 0; transition: transform .2s ease; animation: taruh .6s cubic-bezier(.2, .7, .3, 1) backwards; }
-        .slot:nth-child(2) .pallet { animation-delay: .12s; }
-        .slot:nth-child(3) .pallet { animation-delay: .24s; }
-        .slot:hover .pallet, .slot:focus-visible .pallet { transform: translateY(-5px); }
-        .pallet img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-        .beam { display: block; height: 12px; background: #E8590C; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); position: relative; z-index: 1; }
-        .slot:focus-visible { outline-offset: -3px; }
-        @keyframes taruh { from { transform: translateY(-14px); } to { transform: translateY(0); } }
-        @media (min-width: 1024px) { .rack { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-        /* Laptop pendek: padatkan hero supaya seluruh rak terlihat di layar pertama */
-        @media (min-width: 1024px) and (max-height: 820px) {
-            main { padding-top: 1.5rem !important; }
-            .hero-block h1 { font-size: 3rem; }
-            .hero-top { margin-bottom: 1rem !important; }
+        /* Kepala halaman */
+        .atas { position: sticky; top: 0; z-index: 40; background: var(--tinta); color: #fff; }
+        .atas .wadah { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+        .logo { font: 700 27px/1 'Archivo Narrow', 'Arial Narrow', sans-serif; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+
+        /* Tombol */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 18px; border: 2px solid var(--tinta); border-radius: 3px; background: #fff; color: var(--tinta); font-weight: 600; text-align: center; text-decoration: none; transition: background-color .15s, color .15s; }
+        .btn:hover { background: #E7EAF5; }
+        .btn-tinta { background: var(--tinta); color: #fff; }
+        .btn-tinta:hover { background: #2C3A80; }
+        .btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+        .btn-wa:hover { background: #0D5A31; }
+        .atas .btn-wa { min-height: 44px; white-space: nowrap; }
+
+        main { flex: 1; overflow-x: clip; padding: 20px 0 8px; }
+        section, .blok { scroll-margin-top: 84px; margin-bottom: 52px; }
+
+        /* Kertas surat jalan: lubang di tepi, dua rangkap di belakang */
+        .tumpuk { position: relative; }
+        .tumpuk::before, .tumpuk::after { content: ''; position: absolute; inset: 0; box-shadow: 0 3px 8px rgba(20, 30, 50, .18); }
+        .tumpuk::before { background: var(--kuning); transform: rotate(.9deg) translate(3px, 7px); }
+        .tumpuk::after { background: var(--pink); transform: rotate(-.7deg) translate(-2px, 4px); }
+        .kertas { position: relative; z-index: 1; background: #fff; padding: 0 24px 24px; box-shadow: 0 2px 8px rgba(20, 30, 50, .22); }
+        .kertas::before, .kertas::after { content: ''; position: absolute; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle, var(--meja) 3.5px, transparent 4px) 0 4px / 14px 22px repeat-y; }
+        .kertas::before { left: 0; border-right: 1px dashed #9AA3C0; }
+        .kertas::after { right: 0; border-left: 1px dashed #9AA3C0; }
+        .jenis { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 3px double var(--tinta); padding: 12px 0 8px; font: 700 19px 'Archivo Narrow', 'Arial Narrow', sans-serif; }
+        .jenis .tik { font-size: 15px; font-weight: 400; }
+
+        /* Urutan di HP: judul, tombol, karya pertama, isian, karya lain */
+        .isi { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'judul' 'tombol' 'k1' 'data' 'k2' 'k3'; row-gap: 18px; padding-top: 14px; }
+        h1 { grid-area: judul; font-size: clamp(2.25rem, 10vw, 2.75rem); line-height: 1.04; }
+        .tombol { grid-area: tombol; display: flex; flex-direction: column; gap: 10px; }
+        .data { grid-area: data; border-top: 1px solid var(--tinta); }
+        .data div { display: grid; grid-template-columns: 82px 1fr; gap: 8px; border-bottom: 1px solid var(--tinta); padding: 8px 0; }
+        .data dt { font-size: 14px; padding-top: 1px; }
+        .data dd { font-weight: 700; font-size: 15.5px; line-height: 1.4; }
+        .karya { display: block; text-decoration: none; padding-top: 8px; }
+        .k1 { grid-area: k1; } .k2 { grid-area: k2; } .k3 { grid-area: k3; }
+        .foto { position: relative; display: block; background: #fff; padding: 7px; border: 1px solid var(--garis); box-shadow: 0 4px 10px rgba(20, 30, 50, .2); transform: rotate(-1.2deg); transition: transform .2s ease; }
+        .k2 .foto { transform: rotate(1.1deg); }
+        .karya:hover .foto, .karya:focus-visible .foto { transform: none; }
+        .foto img { width: 100%; aspect-ratio: 16 / 10; }
+        .klip { position: absolute; top: -15px; left: 18px; width: 32px; height: 32px; color: #4A5160; transform: rotate(-42deg); }
+        .ket { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 12px; }
+        .ket strong { display: block; font: 700 26px/1.1 'Archivo Narrow', 'Arial Narrow', sans-serif; }
+        .ket .tik { display: block; font-size: 15px; line-height: 1.4; margin-top: 3px; }
+        .cap { flex: none; display: inline-block; border: 3px double var(--cap); border-radius: 6px; color: var(--cap); font: 700 17px/1.05 'Archivo Narrow', 'Arial Narrow', sans-serif; padding: 6px 9px; transform: rotate(-8deg); }
+        .ket .cap { animation: dicap .35s cubic-bezier(.2, .8, .3, 1.2) .35s backwards; }
+        .k2 .cap { animation-delay: .5s; } .k3 .cap { animation-delay: .65s; }
+        @keyframes dicap { from { opacity: 0; transform: rotate(-8deg) scale(1.7); } }
+
+        /* Dua penawaran */
+        .pengantar { margin: 6px 0 20px; }
+        .dua { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+        .nota { background: #fff; border-top: 12px solid var(--pink); box-shadow: 0 2px 8px rgba(20, 30, 50, .22); padding: 20px 18px 22px; display: flex; flex-direction: column; }
+        .nota + .nota { border-top-color: var(--kuning); }
+        .nota h3 { font-size: 1.75rem; }
+        .nota > p { color: var(--teks); margin-top: 8px; }
+        .garis { border-top: 1px solid var(--tinta); margin: 14px 0 18px; }
+        .garis li { border-bottom: 1px solid var(--garis); padding: 9px 0; color: var(--teks); }
+        .garis li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: -9px 0; padding: 9px 0; color: var(--tinta); font-weight: 600; text-underline-offset: 4px; }
+        .garis b { color: var(--tinta); }
+        .jumlah { position: relative; border-top: 3px double var(--tinta); padding-top: 12px; margin: auto 0 18px; }
+        .harga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+        .harga .tik { font-weight: 700; font-size: 21px; white-space: nowrap; }
+        .harga em { display: block; font-style: normal; font-weight: 600; color: var(--wa); }
+        .jumlah .catatan { font-size: 14px; color: var(--redup); }
+        .jumlah .cap { margin: 4px 0 10px; }
+        .jumlah h4 { font-size: 1.6rem; margin-bottom: 4px; }
+        .aksi { display: flex; flex-direction: column; gap: 10px; }
+
+        /* Cari dan tab map */
+        .cari { position: relative; max-width: 420px; margin: 14px 0; }
+        .cari .ikon { position: absolute; left: 14px; top: 14px; pointer-events: none; }
+        .cari input { width: 100%; min-height: 48px; padding: 8px 14px 8px 44px; background: #fff; border: 2px solid var(--tinta); border-radius: 3px; font-size: 16px; }
+        .cari input::placeholder { color: var(--redup); opacity: 1; }
+        #category-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 3px; }
+        #category-tabs button { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 13px; border-radius: 8px 8px 0 0; font: 700 17px 'Archivo Narrow', 'Arial Narrow', sans-serif; background: var(--warna, #fff); }
+        #category-tabs button .tik { font-weight: 400; font-size: 14px; }
+        #category-tabs button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+        #category-tabs button[aria-pressed="true"] .tik { color: #fff; }
+        #apps-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; column-gap: 40px; min-height: 320px; background: #fff; border-top: 3px solid var(--tinta); box-shadow: 0 2px 8px rgba(20, 30, 50, .22); padding: 0 18px; }
+        .app-card { display: flex; flex-direction: column; border-bottom: 1px solid var(--garis); padding: 16px 0; }
+        .kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .app-card h3 { font-size: 1.55rem; }
+        .app-card .kop .cap { font-size: 14px; padding: 4px 7px; }
+        .app-card .kategori { font-size: 14px; }
+        .app-card .uraian { color: var(--teks); margin: 7px 0 12px; }
+        .baris-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
+        .baris-aksi .btn { min-height: 44px; }
+        .teks-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+        .penuh { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 0; text-align: center; }
+        #result-count { font-size: 15px; margin: 0 0 10px; }
+        noscript p { margin: 16px 0 8px; }
+        noscript ul { list-style: disc; padding-left: 20px; }
+
+        /* Jendela detail */
+        .tirai { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(15, 21, 48, .72); }
+        .jendela { position: relative; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-top: 12px solid var(--kuning); border-radius: 3px; padding: 20px 20px 24px; }
+        .tutup { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--tinta); border-radius: 3px; background: #fff; }
+        .jendela h3 { font-size: 2rem; padding-right: 52px; }
+        .jendela .meta { font-size: 15px; margin-top: 4px; }
+        .teknologi { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+        .teknologi li { background: #E7EAF5; border-radius: 2px; padding: 3px 9px; font-size: 14px; }
+        .bagian { border-top: 1px solid var(--tinta); padding: 12px 0 14px; color: var(--teks); }
+        .bagian h4 { display: flex; align-items: center; gap: 8px; font-size: 1.3rem; color: var(--tinta); margin-bottom: 6px; }
+        .bagian ul { list-style: disc; padding-left: 20px; }
+        .bagian li + li { margin-top: 5px; }
+        .dua-tombol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .dua-tombol .btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; font-size: 15px; }
+
+        footer { background: var(--tinta); color: #fff; text-align: center; padding: 30px 20px; margin-top: 20px; }
+        footer p + p { font-size: 14px; margin-top: 4px; color: #C9D0EA; }
+
+        @media (min-width: 360px) { .hanya-lebar { display: inline; } }
+        @media (max-width: 359px) { .hanya-lebar { display: none; } }
+        @media (min-width: 640px) {
+            .wadah { padding-left: 24px; padding-right: 24px; }
+            .kertas { padding: 0 40px 28px; }
+            .kertas::before, .kertas::after { width: 18px; background-size: 18px 24px; background-image: radial-gradient(circle, var(--meja) 4.5px, transparent 5px); }
+            .tombol, .aksi { flex-direction: row; }
+            .aksi .btn { flex: 1; }
+            .nota { padding: 26px 30px 30px; }
+            #apps-grid { padding: 0 26px; }
+        }
+        @media (min-width: 960px) {
+            .isi { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: 'judul judul judul data data data' 'tombol tombol tombol data data data' 'k1 k1 k2 k2 k3 k3'; grid-template-rows: auto auto auto; column-gap: 32px; row-gap: 16px; }
+            h1 { font-size: 3.1rem; }
+            .tombol { align-self: start; }
+            .data { align-self: center; }
+            .karya { border-top: 3px double var(--tinta); padding-top: 24px; }
+            .ket strong { font-size: 24px; }
+            .ket .tik { font-size: 14px; }
+            .ket .cap { font-size: 15px; }
+            .dua, #apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        /* Laptop berlayar pendek: seluruh karya tetap terlihat di layar pertama */
+        @media (min-width: 960px) and (max-height: 780px) {
+            main { padding-top: 14px; }
+            .isi { row-gap: 12px; padding-top: 10px; }
+            h1 { font-size: 2.6rem; }
+            .data div { padding: 5px 0; }
+            .karya { padding-top: 18px; }
+            .karya .foto { width: 100%; max-width: 300px; margin: 0 auto; }
+            .ket { margin: 10px auto 0; max-width: 310px; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body>
+    <a href="#main" class="lewati">Lewati ke konten</a>
 
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-rak focus:text-white focus:text-sm focus:font-semibold">Lewati ke konten</a>
-
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 w-full bg-white border-b border-garis px-4 sm:px-6 py-3">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-md bg-rak border-b-4 border-balok flex items-center justify-center font-display font-bold text-lg text-white" aria-hidden="true">IM</div>
-                <div>
-                    <div class="font-display font-bold text-xl leading-none">iqbalmantam</div>
-                    <p class="text-sm text-redup mt-1 leading-none">Aplikasi bisnis</p>
-                </div>
-            </div>
-            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20tertarik%20dengan%20aplikasi%20Anda." target="_blank" rel="noopener noreferrer" aria-label="Hubungi saya lewat WhatsApp" class="px-4 min-h-[44px] whitespace-nowrap text-base font-semibold rounded-md bg-wa hover:brightness-110 text-white transition flex items-center gap-2">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Hubungi<span class="hidden min-[360px]:inline"> saya</span></span>
-            </a>
+    <header class="atas">
+        <div class="wadah">
+            <a href="#main" class="logo">iqbalmantam</a>
+            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20tertarik%20dengan%20aplikasi%20Anda." target="_blank" rel="noopener noreferrer" class="btn btn-wa"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>Hubungi<span class="hanya-lebar"> saya</span></span></a>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main id="main" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-10">
+    <main id="main">
+        <div class="wadah">
 
-        <!-- Hero: karya unggulan di atas rak -->
-        <div class="hero-block mb-16">
-            <div class="hero-top flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 mb-6">
-                <div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-3">Aplikasi untuk usaha dan gudang Anda</h1>
-                    <p class="text-lg text-redup leading-relaxed max-w-2xl">Saya Iqbal Mantam. Saya membuat aplikasi bisnis siap pakai untuk UMKM, serta dashboard sesuai pesanan untuk gudang dan perusahaan logistik.</p>
-                </div>
-                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                    <a href="#solusi" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-rak hover:brightness-110 text-white">Lihat solusi dan harga</a>
-                    <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta"><i data-lucide="truck" class="w-5 h-5"></i><span>Coba demo logistik</span></a>
-                </div>
-            </div>
-            <div class="rack">
-                <a class="slot" href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer">
-                    <span class="pallet"><img src="img/aplikasi-bisnis.webp" width="960" height="600" alt="Dasbor penjualan di Aplikasi Bisnis"></span>
-                    <span class="beam" aria-hidden="true"></span>
-                    <span class="block px-4 pt-3">
-                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Aplikasi Bisnis<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
-                        <span class="block text-base text-redup leading-snug mt-1">Karyawan, keuangan, penjualan, aset, dan media sosial</span>
-                    </span>
-                </a>
-                <a class="slot" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer">
-                    <span class="pallet"><img src="img/gudang-live.webp" width="960" height="600" alt="Peta gudang isometrik dengan truk di dock pada Gudang Live"></span>
-                    <span class="beam" aria-hidden="true"></span>
-                    <span class="block px-4 pt-3">
-                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Gudang Live<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
-                        <span class="block text-base text-redup leading-snug mt-1">Truk, dock, dan rencana kedatangan (data simulasi)</span>
-                    </span>
-                </a>
-                <a class="slot" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer">
-                    <span class="pallet"><img src="img/peta-rak.webp" width="960" height="600" alt="Peta kapasitas rak berwarna per client pada Peta Rak Gudang"></span>
-                    <span class="beam" aria-hidden="true"></span>
-                    <span class="block px-4 pt-3">
-                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Peta Rak Gudang<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
-                        <span class="block text-base text-redup leading-snug mt-1">Isi dan rencana tambahan rak (data simulasi)</span>
-                    </span>
-                </a>
-            </div>
-            <p class="text-base text-redup mt-3"><span id="stat-apps">22</span> aplikasi, termasuk <span id="stat-demo">4</span> demo yang bisa langsung dicoba.</p>
-        </div>
-
-        <!-- Solusi: dua penawaran utama -->
-        <section id="solusi" aria-labelledby="solusi-title" class="mb-16 scroll-mt-24">
-            <h2 id="solusi-title" class="text-3xl lg:text-4xl font-bold mb-2">Pilih solusi untuk bisnis Anda</h2>
-            <p class="text-redup text-lg mb-6">Dua cara saya membantu: aplikasi siap pakai, atau dibuatkan sesuai kebutuhan.</p>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                <div class="bg-white border border-garis rounded-lg p-5 sm:p-8 flex flex-col">
-                    <h3 class="text-2xl lg:text-3xl font-bold mb-2">Aplikasi bisnis siap pakai untuk UMKM</h3>
-                    <p class="text-redup text-base leading-relaxed mb-4">Lima aplikasi desktop Windows untuk mengelola usaha Anda sendiri. Sekali bayar, tanpa langganan.</p>
-                    <ul class="space-y-2.5 text-base mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>HRMS:</strong> payroll PPh 21 dan BPJS, absensi, cuti, THR, dan pesangon</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Finance:</strong> jurnal otomatis, laba rugi, neraca, arus kas, dan PPh 23</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Sales:</strong> CRM, penawaran PDF, pipeline, dan komisi</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Asset:</strong> label QR, audit fisik, dan jadwal servis</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Sosmed:</strong> kalender konten dan analitik tanpa API</span></li>
-                    </ul>
-                    <div class="border-t-2 border-tinta pt-3 mb-6 mt-auto">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <span class="text-base">Satu aplikasi</span>
-                            <span class="font-display font-bold text-2xl">Rp100.000</span>
+            <!-- Surat jalan: perkenalan dan tiga karya unggulan -->
+            <div class="blok">
+                <div class="tumpuk">
+                    <div class="kertas">
+                        <div class="jenis"><span>Surat jalan aplikasi</span><span class="tik"><span id="stat-apps">22</span> aplikasi</span></div>
+                        <div class="isi">
+                            <h1>Aplikasi untuk usaha dan gudang Anda</h1>
+                            <div class="tombol">
+                                <a href="#solusi" class="btn btn-tinta">Lihat solusi dan harga</a>
+                                <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="btn"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg><span>Coba demo logistik</span></a>
+                            </div>
+                        <a class="karya k1" href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer">
+                            <span class="foto"><svg class="klip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><img src="img/aplikasi-bisnis.webp" width="960" height="600" alt="Dasbor penjualan di Aplikasi Bisnis" fetchpriority="high"></span>
+                            <span class="ket"><span><strong>Aplikasi Bisnis</strong><span class="tik">Keuangan, karyawan, penjualan</span></span><span class="cap">Ada demo</span></span>
+                        </a>
+                            <dl class="data">
+                                <div><dt>Pengirim</dt><dd class="tik">Iqbal Mantam</dd></div>
+                                <div><dt>Penerima</dt><dd class="tik">UMKM, gudang, dan perusahaan logistik</dd></div>
+                                <div><dt>Isi kiriman</dt><dd class="tik">Aplikasi bisnis siap pakai, dashboard sesuai pesanan, dan <span id="stat-demo">4</span> demo yang bisa dicoba</dd></div>
+                            </dl>
+                        <a class="karya k2" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer">
+                            <span class="foto"><svg class="klip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><img src="img/gudang-live.webp" width="960" height="600" alt="Peta gudang isometrik dengan truk di dock pada Gudang Live" loading="lazy"></span>
+                            <span class="ket"><span><strong>Gudang Live</strong><span class="tik">Truk dan dock (data simulasi)</span></span><span class="cap">Bisa dicoba</span></span>
+                        </a>
+                        <a class="karya k3" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer">
+                            <span class="foto"><svg class="klip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><img src="img/peta-rak.webp" width="960" height="600" alt="Peta kapasitas rak berwarna per client pada Peta Rak Gudang" loading="lazy"></span>
+                            <span class="ket"><span><strong>Peta Rak Gudang</strong><span class="tik">Isi rak (data simulasi)</span></span><span class="cap">Bisa dicoba</span></span>
+                        </a>
                         </div>
-                        <div class="flex items-start justify-between gap-3 mt-2">
-                            <span class="text-base">Paket 5 aplikasi <span class="block text-wa font-semibold">Hemat Rp150.000</span></span>
-                            <span class="font-display font-bold text-2xl">Rp350.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua penawaran utama -->
+            <section id="solusi" aria-labelledby="solusi-title">
+                <h2 id="solusi-title">Pilih solusi untuk bisnis Anda</h2>
+                <p class="pengantar">Dua cara saya membantu: aplikasi siap pakai, atau dibuatkan sesuai kebutuhan.</p>
+                <div class="dua">
+                    <div class="nota">
+                        <h3>Aplikasi bisnis siap pakai untuk UMKM</h3>
+                        <p>Lima aplikasi desktop Windows untuk mengelola usaha Anda sendiri. Sekali bayar, tanpa langganan.</p>
+                        <ul class="garis">
+                            <li><b>HRMS:</b> payroll PPh 21 dan BPJS, absensi, cuti, THR, dan pesangon</li>
+                            <li><b>Finance:</b> jurnal otomatis, laba rugi, neraca, arus kas, dan PPh 23</li>
+                            <li><b>Sales:</b> CRM, penawaran PDF, pipeline, dan komisi</li>
+                            <li><b>Asset:</b> label QR, audit fisik, dan jadwal servis</li>
+                            <li><b>Sosmed:</b> kalender konten dan analitik tanpa API</li>
+                        </ul>
+                        <div class="jumlah">
+                            <div class="harga"><span>Satu aplikasi</span><span class="tik">Rp100.000</span></div>
+                            <div class="harga"><span>Paket 5 aplikasi<em>Hemat Rp150.000</em></span><span class="tik">Rp350.000</span></div>
+                            <p class="catatan">Diberikan sebagaimana adanya, dengan lisensi atas nama pembeli.</p>
                         </div>
-                        <p class="text-redup text-sm mt-3">Diberikan sebagaimana adanya, dengan lisensi atas nama pembeli.</p>
+                        <div class="aksi">
+                            <a href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer" class="btn">Coba demo</a>
+                            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20mau%20pesan%20paket%205%20aplikasi%20bisnis%20%28Rp350.000%29." target="_blank" rel="noopener noreferrer" aria-label="Pesan via WhatsApp: paket aplikasi bisnis" class="btn btn-wa">Pesan via WhatsApp</a>
+                        </div>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta flex-1">Coba demo</a>
-                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20mau%20pesan%20paket%205%20aplikasi%20bisnis%20%28Rp350.000%29." target="_blank" rel="noopener noreferrer" aria-label="Pesan via WhatsApp: paket aplikasi bisnis" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-wa hover:brightness-110 text-white flex-1">Pesan via WhatsApp</a>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-garis rounded-lg p-5 sm:p-8 flex flex-col">
-                    <h3 class="text-2xl lg:text-3xl font-bold mb-2">Dashboard sesuai pesanan untuk gudang</h3>
-                    <p class="text-redup text-base leading-relaxed mb-3">Dibuat mengikuti proses operasional Anda, dari pemantauan harian sampai analisis. Contoh yang pernah saya bangun (demo memakai data simulasi):</p>
-                    <ul class="border-t border-garis text-base mb-4">
-                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Audit racking dengan data inspeksi per PIC</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
-                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Peta kapasitas rak: sekarang dan rencana tambahan</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
-                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Simulasi gudang: truk, dock, dan pengiriman</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
-                    </ul>
-                    <ul class="space-y-2.5 text-base mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Denah gudang 3D untuk tata letak</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Org chart dan analisis span of control</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Dashboard berita logistik dan tes kompetensi kandidat logistik</span></li>
-                    </ul>
-                    <div class="border-t-2 border-tinta pt-3 mb-6 mt-auto">
-                        <p class="font-display font-bold text-2xl">Harga sesuai kebutuhan</p>
-                        <p class="text-redup text-sm mt-1">Ceritakan proses dan data yang Anda punya, lalu saya sampaikan penawarannya.</p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta flex-1">Lihat contoh</a>
-                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20dari%20perusahaan%20logistik%20dan%20ingin%20berdiskusi%20tentang%20dashboard%20atau%20aplikasi%20custom%20untuk%20gudang." target="_blank" rel="noopener noreferrer" aria-label="Diskusi via WhatsApp: kebutuhan logistik" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-wa hover:brightness-110 text-white flex-1">Diskusi via WhatsApp</a>
+                    <div class="nota">
+                        <h3>Dashboard sesuai pesanan untuk gudang</h3>
+                        <p>Dibuat mengikuti proses operasional Anda, dari pemantauan harian sampai analisis. Contoh yang pernah saya bangun (demo memakai data simulasi):</p>
+                        <ul class="garis">
+                            <li><a href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" target="_blank" rel="noopener noreferrer"><span>Audit racking dengan data inspeksi per PIC</span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></li>
+                            <li><a href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer"><span>Peta kapasitas rak: sekarang dan rencana tambahan</span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></li>
+                            <li><a href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer"><span>Simulasi gudang: truk, dock, dan pengiriman</span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></li>
+                            <li>Denah gudang 3D untuk tata letak</li>
+                            <li>Org chart dan analisis span of control</li>
+                            <li>Dashboard berita logistik dan tes kompetensi kandidat logistik</li>
+                        </ul>
+                        <div class="jumlah">
+                            <h4>Harga sesuai kebutuhan</h4>
+                            <p class="catatan">Ceritakan proses dan data yang Anda punya, lalu saya sampaikan penawarannya.</p>
+                        </div>
+                        <div class="aksi">
+                            <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="btn">Lihat contoh</a>
+                            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20dari%20perusahaan%20logistik%20dan%20ingin%20berdiskusi%20tentang%20dashboard%20atau%20aplikasi%20custom%20untuk%20gudang." target="_blank" rel="noopener noreferrer" aria-label="Diskusi via WhatsApp: kebutuhan logistik" class="btn btn-wa">Diskusi via WhatsApp</a>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-            </div>
-        </section>
-
-        <h2 id="semua-aplikasi" class="text-3xl lg:text-4xl font-bold mb-5 scroll-mt-24">Semua aplikasi</h2>
-
-        <!-- Filter & Search Controls -->
-        <div class="flex flex-col gap-3 mb-5">
-            <div class="relative w-full md:w-96">
-                <i data-lucide="search" class="w-5 h-5 absolute z-10 pointer-events-none left-3.5 top-1/2 -translate-y-1/2 text-redup"></i>
-                <label for="search-input" class="sr-only">Cari aplikasi</label>
-                <input type="search" id="search-input" autocomplete="off" oninput="renderApps()" placeholder="Cari nama atau kata kunci"
-                    class="w-full pl-11 pr-4 min-h-[48px] rounded-md bg-white border border-slate-500 text-base text-tinta placeholder-slate-500">
-            </div>
-            <div class="flex items-center gap-2 overflow-x-auto md:flex-wrap w-full px-1 py-1" id="category-tabs" role="group" aria-label="Filter kategori"></div>
-        </div>
-
-        <p id="result-count" class="text-sm text-redup mb-3" role="status" aria-live="polite"></p>
-
-        <!-- Daftar aplikasi -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 content-start gap-x-10 bg-white border border-garis rounded-lg px-4 sm:px-6 min-h-[320px]" id="apps-grid"></div>
+            <section id="semua-aplikasi" aria-labelledby="daftar-title">
+                <h2 id="daftar-title">Semua aplikasi</h2>
+                <div class="cari">
+                    <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+                    <label for="search-input" class="sr-only">Cari aplikasi</label>
+                    <input type="search" id="search-input" autocomplete="off" oninput="renderApps()" placeholder="Cari nama atau kata kunci">
+                </div>
+                <p id="result-count" role="status" aria-live="polite"></p>
+                <div id="category-tabs" role="group" aria-label="Filter kategori"></div>
+                <div id="apps-grid"></div>
         <noscript>
-            <p class="text-redup text-base mt-4 mb-3">Aktifkan JavaScript untuk tampilan lengkap. Daftar aplikasi:</p>
-            <ul class="list-disc list-inside space-y-1 text-base">
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-product/" rel="noopener noreferrer">Aplikasi Bisnis</a></li>
-                <li><a class="text-rak underline" href="https://testirt.streamlit.app/" rel="noopener noreferrer">IRT Test</a></li>
-                <li><a class="text-rak underline" href="https://testonlinekandidat.streamlit.app/" rel="noopener noreferrer">Test Kandidat Logistik</a></li>
-                <li><a class="text-rak underline" href="https://kepribadian.streamlit.app/" rel="noopener noreferrer">Test Kepribadian</a></li>
-                <li><a class="text-rak underline" href="https://mantam-excel.streamlit.app/" rel="noopener noreferrer">Smart AI Excel Summarizer</a></li>
-                <li><a class="text-rak underline" href="https://pemilah-cv.streamlit.app/" rel="noopener noreferrer">Smart CV Screener</a></li>
-                <li><a class="text-rak underline" href="https://ai-mantam-interview.streamlit.app/" rel="noopener noreferrer">AI Interview Assistant</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/3D-Studio/" rel="noopener noreferrer">Denah 3D Studio</a></li>
-                <li><a class="text-rak underline" href="https://bacabuku.streamlit.app/" rel="noopener noreferrer">Baca Buku</a></li>
-                <li><a class="text-rak underline" href="https://mantam-searchrepo.streamlit.app/" rel="noopener noreferrer">Repo Search</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Studio-Editor/" rel="noopener noreferrer">Studio Editor</a></li>
-                <li><a class="text-rak underline" href="https://berita-terkini.streamlit.app/" rel="noopener noreferrer">Berita International</a></li>
-                <li><a class="text-rak underline" href="https://logistics-news.streamlit.app/" rel="noopener noreferrer">Logistics News</a></li>
-                <li><a class="text-rak underline" href="https://devils-mantam.streamlit.app/" rel="noopener noreferrer">Devil&#39;s Advocate</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/remi/" rel="noopener noreferrer">Kartu Remi</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Ramalan/" rel="noopener noreferrer">Ramalan Pitutur</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Ghost-hunter/" rel="noopener noreferrer">Ghost Detector Pro</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-Info/" rel="noopener noreferrer">Mantam Info</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-message/" rel="noopener noreferrer">Pesan Titik</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" rel="noopener noreferrer">Peta Rak Gudang</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" rel="noopener noreferrer">Audit Racking per PIC</a></li>
-                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" rel="noopener noreferrer">Gudang Live</a></li>
+            <p>Aktifkan JavaScript untuk tampilan lengkap. Daftar aplikasi:</p>
+            <ul>
+                <li><a href="https://iqbalmantam.github.io/Mantam-product/" rel="noopener noreferrer">Aplikasi Bisnis</a></li>
+                <li><a href="https://testirt.streamlit.app/" rel="noopener noreferrer">IRT Test</a></li>
+                <li><a href="https://testonlinekandidat.streamlit.app/" rel="noopener noreferrer">Test Kandidat Logistik</a></li>
+                <li><a href="https://kepribadian.streamlit.app/" rel="noopener noreferrer">Test Kepribadian</a></li>
+                <li><a href="https://mantam-excel.streamlit.app/" rel="noopener noreferrer">Smart AI Excel Summarizer</a></li>
+                <li><a href="https://pemilah-cv.streamlit.app/" rel="noopener noreferrer">Smart CV Screener</a></li>
+                <li><a href="https://ai-mantam-interview.streamlit.app/" rel="noopener noreferrer">AI Interview Assistant</a></li>
+                <li><a href="https://iqbalmantam.github.io/3D-Studio/" rel="noopener noreferrer">Denah 3D Studio</a></li>
+                <li><a href="https://bacabuku.streamlit.app/" rel="noopener noreferrer">Baca Buku</a></li>
+                <li><a href="https://mantam-searchrepo.streamlit.app/" rel="noopener noreferrer">Repo Search</a></li>
+                <li><a href="https://iqbalmantam.github.io/Studio-Editor/" rel="noopener noreferrer">Studio Editor</a></li>
+                <li><a href="https://berita-terkini.streamlit.app/" rel="noopener noreferrer">Berita International</a></li>
+                <li><a href="https://logistics-news.streamlit.app/" rel="noopener noreferrer">Logistics News</a></li>
+                <li><a href="https://devils-mantam.streamlit.app/" rel="noopener noreferrer">Devil&#39;s Advocate</a></li>
+                <li><a href="https://iqbalmantam.github.io/remi/" rel="noopener noreferrer">Kartu Remi</a></li>
+                <li><a href="https://iqbalmantam.github.io/Ramalan/" rel="noopener noreferrer">Ramalan Pitutur</a></li>
+                <li><a href="https://iqbalmantam.github.io/Ghost-hunter/" rel="noopener noreferrer">Ghost Detector Pro</a></li>
+                <li><a href="https://iqbalmantam.github.io/Mantam-Info/" rel="noopener noreferrer">Mantam Info</a></li>
+                <li><a href="https://iqbalmantam.github.io/Mantam-message/" rel="noopener noreferrer">Pesan Titik</a></li>
+                <li><a href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" rel="noopener noreferrer">Peta Rak Gudang</a></li>
+                <li><a href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" rel="noopener noreferrer">Audit Racking per PIC</a></li>
+                <li><a href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" rel="noopener noreferrer">Gudang Live</a></li>
             </ul>
         </noscript>
-
+            </section>
+        </div>
     </main>
 
-    <!-- Detail Modal -->
-    <div id="app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 hidden">
-        <div class="w-full max-w-2xl rounded-lg p-5 md:p-8 relative bg-white border-t-8 border-balok shadow-2xl max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button type="button" onclick="closeModal()" aria-label="Tutup detail" class="absolute top-3 right-3 w-11 h-11 inline-flex items-center justify-center text-tinta rounded-md bg-beton hover:bg-garis transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
+    <!-- Jendela detail -->
+    <div id="app-modal" class="tirai hidden">
+        <div class="jendela" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" onclick="closeModal()" aria-label="Tutup detail" class="tutup"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
             <div id="modal-content"></div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="mt-16 bg-tinta text-white py-8 px-6 text-center text-base">
+    <footer>
         <p>© 2026 Iqbal Mantam. Aplikasi untuk UMKM dan logistik.</p>
-        <p id="visitor-box" class="hidden text-slate-300 text-sm mt-1"><span id="visitor-count">0</span> kunjungan</p>
+        <p id="visitor-box" class="hidden"><span id="visitor-count">0</span> kunjungan</p>
     </footer>
 
     <script>
@@ -656,6 +742,35 @@
             }
         ];
 
+        // Ikon dari Lucide (lisensi ISC), ditanam langsung supaya halaman tidak memuat pustaka luar.
+        // Untuk ikon baru, salin isi <svg> dari lucide.dev ke daftar ini.
+        const ICONS = {
+            'app-window': '<rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" />',
+            'book-open': '<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />',
+            'box': '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" />',
+            'briefcase': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" />',
+            'circle-check': '<circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" />',
+            'clapperboard': '<path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" />',
+            'clipboard-check': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" />',
+            'clipboard-list': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" />',
+            'database': '<ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" />',
+            'external-link': '<path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />',
+            'flame': '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />',
+            'ghost': '<path d="M15 10v1" /> <path d="M7.528 20.472a1.6 1.6 0 012.277 0l1.057 1.056a1.6 1.6 0 002.276 0l1.057-1.056a1.6 1.6 0 012.277 0l1.114 1.114a1.4 1.4 0 002.414-1V10a8 8 0 00-16 0v10.586a1.4 1.4 0 002.414 1z" /> <path d="M9 10v1" />',
+            'list-checks': '<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />',
+            'mail-open': '<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z" /> <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />',
+            'newspaper': '<path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" />',
+            'search-code': '<path d="m13 13.5 2-2.5-2-2.5" /> <path d="m21 21-4.3-4.3" /> <path d="M9 8.5 7 11l2 2.5" /> <circle cx="11" cy="11" r="8" />',
+            'spade': '<path d="M12 18v4" /> <path d="M2 14.499a5.5 5.5 0 0 0 9.591 3.675.6.6 0 0 1 .818.001A5.5 5.5 0 0 0 22 14.5c0-2.29-1.5-4-3-5.5l-5.492-5.312a2 2 0 0 0-3-.02L5 8.999c-1.5 1.5-3 3.2-3 5.5" />',
+            'sparkles': '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" />',
+            'target': '<circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" />',
+            'truck': '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" />',
+            'user-check': '<path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" />',
+            'warehouse': '<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /> <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /> <path d="M6 13h12" /> <path d="M6 17h12" />',
+            'x': '<path d="M18 6 6 18" /> <path d="m6 6 12 12" />'
+        };
+        const ikon = name => `<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS['app-window']}</svg>`;
+
         let currentCategory = "Semua";
         let lastFocus = null;
         let showAll = false;
@@ -665,58 +780,41 @@
         // Di tab "Semua", aplikasi ini tampil lebih dulu
         const FIRST_IDS = ["1", "20", "18", "19", "8", "5", "6", "3"];
         const PREVIEW_COUNT = FIRST_IDS.length;
-
-        document.addEventListener("DOMContentLoaded", () => {
-            renderCategoryTabs();
-            renderApps();
-            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            setT("stat-apps", appsData.length);
-            setT("stat-demo", appsData.filter(a => a.status === "Demo Tersedia").length);
-            lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
-            const tabs = document.getElementById("category-tabs");
-            if (tabs) {
-                tabs.addEventListener("click", (e) => {
-                    const b = e.target.closest("button[data-cat]");
-                    if (b) selectCategory(b.dataset.cat);
-                });
-            }
-        });
+        // Warna tab bergantian seperti rangkap surat jalan
+        const TAB_COLORS = ["var(--pink)", "var(--kuning)", "var(--biru)"];
+        // Cap kecil di daftar
+        const STAMPS = { "Demo Tersedia": "Ada demo" };
 
         function renderCategoryTabs() {
             const rank = c => { const i = CATEGORY_ORDER.indexOf(c); return i < 0 ? CATEGORY_ORDER.length : i; };
             const categories = ["Semua", ...[...new Set(appsData.map(a => a.category))].sort((a, b) => rank(a) - rank(b))];
             const container = document.getElementById("category-tabs");
-            if (!container) return;
-            container.innerHTML = categories.map(cat => `
-                <button type="button" data-cat="${cat}" aria-pressed="${cat === currentCategory}" class="px-4 min-h-[44px] rounded-md text-base font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${cat === currentCategory ? 'bg-tinta text-white border-tinta' : 'bg-white text-tinta border-garis hover:border-tinta'}">
-                    ${cat} <span class="font-medium ${cat === currentCategory ? 'text-slate-300' : 'text-redup'}">${cat === "Semua" ? appsData.length : appsData.filter(a => a.category === cat).length}</span>
-                </button>
-            `).join('');
+            container.innerHTML = categories.map((cat, i) => `
+                <button type="button" data-cat="${cat}" aria-pressed="${cat === currentCategory}" style="--warna: ${i ? TAB_COLORS[(i - 1) % TAB_COLORS.length] : '#fff'}">${cat} <span class="tik">${cat === "Semua" ? appsData.length : appsData.filter(a => a.category === cat).length}</span></button>`).join('');
         }
 
         function resetFilters() {
-            const si = document.getElementById("search-input");
-            if (si) si.value = "";
+            document.getElementById("search-input").value = "";
             selectCategory("Semua");
         }
 
-        function selectCategory(cat) { 
-            currentCategory = cat; 
-            renderCategoryTabs(); 
-            renderApps(); 
+        function selectCategory(cat) {
+            currentCategory = cat;
+            // Tab dibuat ulang, jadi kembalikan fokus keyboard ke tab yang dipilih
+            const hadFocus = document.getElementById("category-tabs").contains(document.activeElement);
+            renderCategoryTabs();
+            renderApps();
+            if (hadFocus) document.querySelector('#category-tabs [aria-pressed="true"]').focus();
         }
 
         function renderApps() {
-            const searchInput = document.getElementById("search-input");
-            const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+            const query = document.getElementById("search-input").value.toLowerCase().trim();
             const container = document.getElementById("apps-grid");
-            if (!container) return;
 
             const filtered = appsData.filter(app => {
                 const matchCat = (currentCategory === "Semua") || (app.category === currentCategory);
                 const haystack = [app.title, app.desc, app.category, ...(app.techStack || [])].join(" ").toLowerCase();
-                const matchQuery = haystack.includes(query);
-                return matchCat && matchQuery;
+                return matchCat && haystack.includes(query);
             });
 
             const isOverview = currentCategory === "Semua" && !query;
@@ -727,31 +825,23 @@
             const collapsed = isOverview && !showAll && filtered.length > PREVIEW_COUNT;
             const shown = collapsed ? filtered.slice(0, PREVIEW_COUNT) : filtered;
 
-            const counter = document.getElementById("result-count");
-            if (counter) counter.textContent = (collapsed ? "Menampilkan " : "") + shown.length + " dari " + appsData.length + " aplikasi";
+            document.getElementById("result-count").textContent = (collapsed ? "Menampilkan " : "") + shown.length + " dari " + appsData.length + " aplikasi";
             if (!filtered.length) {
-                container.innerHTML = '<div class="col-span-full text-center py-16 text-redup text-base"><p class="mb-4">Tidak ada aplikasi yang cocok dengan pencarian Anda.</p><button type="button" onclick="resetFilters()" class="px-5 min-h-[44px] rounded-md bg-tinta text-white font-semibold text-base">Reset filter</button></div>';
+                container.innerHTML = '<div class="penuh"><p>Tidak ada aplikasi yang cocok dengan pencarian Anda.</p><button type="button" onclick="resetFilters()" class="btn btn-tinta">Reset filter</button></div>';
                 return;
             }
 
             container.innerHTML = shown.map(app => `
-                <article class="app-card flex gap-3 sm:gap-4 py-5 border-b border-garis">
-                    <i data-lucide="${app.icon || 'app-window'}" class="w-6 h-6 mt-0.5 shrink-0 text-rak"></i>
-                    <div class="flex-1 min-w-0 flex flex-col">
-                        <h3 class="text-2xl font-bold leading-tight">${app.title}</h3>
-                        <p class="text-sm text-redup">${app.category}</p>
-                        <p class="text-base leading-relaxed mt-1.5 mb-3">${app.desc}</p>
-                        <div class="flex flex-wrap items-center gap-2 mt-auto">
-                            <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-md border border-rak text-rak hover:bg-rak hover:text-white font-semibold text-base transition"><span>Buka aplikasi</span><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                            <button type="button" onclick="openModal('${app.id}')" aria-label="Detail ${app.title}" class="inline-flex items-center justify-center px-4 min-h-[44px] rounded-md text-tinta hover:bg-beton font-semibold text-base underline underline-offset-4 transition">Detail</button>
-                        </div>
+                <article class="app-card">
+                    <div class="kop"><h3>${app.title}</h3>${STAMPS[app.status] ? `<span class="cap">${STAMPS[app.status]}</span>` : ''}</div>
+                    <p class="kategori tik">${app.category}</p>
+                    <p class="uraian">${app.desc}</p>
+                    <div class="baris-aksi">
+                        <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="btn"><span>Buka aplikasi</span>${ikon('external-link')}</a>
+                        <button type="button" onclick="openModal('${app.id}')" aria-label="Detail ${app.title}" class="teks-btn">Detail</button>
                     </div>
-                </article>
-            `).join('') + (collapsed ? `
-                <div class="col-span-full flex justify-center py-5">
-                    <button type="button" onclick="showAllApps()" class="w-full sm:w-auto px-6 min-h-[48px] rounded-md bg-tinta hover:brightness-125 text-white font-semibold text-base transition">Tampilkan semua ${filtered.length} aplikasi</button>
-                </div>` : '');
-            lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
+                </article>`).join('') + (collapsed ? `
+                <div class="penuh"><button type="button" onclick="showAllApps()" class="btn btn-tinta">Tampilkan semua ${filtered.length} aplikasi</button></div>` : '');
         }
 
         function showAllApps() {
@@ -765,58 +855,25 @@
             const app = appsData.find(a => a.id === id);
             if (!app) return;
 
-            const modalContent = document.getElementById("modal-content");
-            modalContent.innerHTML = `
-                <div class="pr-12 mb-4">
-                    <h3 id="modal-title" class="text-3xl font-bold leading-tight">${app.title}</h3>
-                    <p class="text-base text-redup mt-1">${app.category}, ${(app.status || 'Aktif').toLowerCase()}</p>
-                </div>
-
-                <div class="mb-5 flex flex-wrap items-center gap-1.5">
-                    <span class="text-sm font-semibold text-redup mr-1">Teknologi:</span>
-                    ${(app.techStack || []).map(t => `<span class="px-2.5 py-1 rounded text-sm bg-beton">${t}</span>`).join('')}
-                </div>
-
-                <div class="space-y-4 text-base leading-relaxed mb-8">
-                    <div class="border-t border-garis pt-4">
-                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
-                            <i data-lucide="target" class="w-5 h-5 text-rak"></i> Kegunaan utama
-                        </h4>
-                        <p>${app.kegunaan}</p>
-                    </div>
-
-                    <div class="border-t border-garis pt-4">
-                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
-                            <i data-lucide="circle-check" class="w-5 h-5 text-rak"></i> Kelebihan
-                        </h4>
-                        <p>${app.kelebihan}</p>
-                    </div>
-
-                    <div class="border-t border-garis pt-4">
-                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
-                            <i data-lucide="list-checks" class="w-5 h-5 text-rak"></i> Kemampuan
-                        </h4>
-                        <ul class="list-disc pl-5 space-y-1.5">
-                            ${(app.kemampuan || []).map(k => `<li>${k}</li>`).join('')}
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="closeModal()" class="w-1/2 min-h-[48px] rounded-md bg-white border border-tinta text-tinta font-semibold text-base">Tutup</button>
-                    <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="w-1/2 min-h-[48px] rounded-md bg-rak hover:brightness-110 text-white font-semibold text-base flex items-center justify-center gap-2">
-                        <span>Buka aplikasi</span>
-                        <i data-lucide="external-link" class="w-4 h-4"></i>
-                    </a>
-                </div>
-            `;
+            const section = (icon, title, content) => `<div class="bagian"><h4>${ikon(icon)}${title}</h4>${content}</div>`;
+            document.getElementById("modal-content").innerHTML = `
+                <h3 id="modal-title">${app.title}</h3>
+                <p class="meta tik">${app.category}, ${(app.status || 'Aktif').toLowerCase()}</p>
+                <ul class="teknologi" aria-label="Teknologi">${(app.techStack || []).map(t => `<li>${t}</li>`).join('')}</ul>
+                ${section(app.icon, 'Kegunaan utama', `<p>${app.kegunaan}</p>`)}
+                ${section('circle-check', 'Kelebihan', `<p>${app.kelebihan}</p>`)}
+                ${section('list-checks', 'Kemampuan', `<ul>${(app.kemampuan || []).map(k => `<li>${k}</li>`).join('')}</ul>`)}
+                <div class="dua-tombol">
+                    <button type="button" onclick="closeModal()" class="btn">Tutup</button>
+                    <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="btn btn-tinta"><span>Buka aplikasi</span>${ikon('external-link')}</a>
+                </div>`;
 
             lastFocus = document.activeElement;
-            document.getElementById("app-modal").classList.remove("hidden");
+            const modal = document.getElementById("app-modal");
+            modal.classList.remove("hidden");
+            modal.querySelector(".jendela").scrollTop = 0;
             document.body.classList.add("overflow-hidden");
-            lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
-            const closeBtn = document.querySelector('#app-modal [aria-label="Tutup detail"]');
-            if (closeBtn) closeBtn.focus({ preventScroll: true });
+            modal.querySelector('[aria-label="Tutup detail"]').focus({ preventScroll: true });
         }
 
         function closeModal() {
@@ -826,28 +883,31 @@
             lastFocus = null;
         }
 
-        const modalEl = document.getElementById("app-modal");
-        if (modalEl) {
-            modalEl.addEventListener("click", (e) => {
-                if (e.target.id === "app-modal") {
-                    closeModal();
-                }
-            });
-        }
+        document.getElementById("app-modal").addEventListener("click", e => {
+            if (e.target.id === "app-modal") closeModal();
+        });
 
         // Keyboard: Esc menutup modal, Tab berputar di dalam modal
-        document.addEventListener("keydown", (e) => {
+        document.addEventListener("keydown", e => {
             const m = document.getElementById("app-modal");
-            if (!m || m.classList.contains("hidden")) return;
+            if (m.classList.contains("hidden")) return;
             if (e.key === "Escape") { closeModal(); return; }
             if (e.key === "Tab") {
                 const f = [...m.querySelectorAll("a[href], button:not([disabled])")];
-                if (!f.length) return;
                 const first = f[0], last = f[f.length - 1];
                 if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
                 else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
         });
+
+        document.getElementById("category-tabs").addEventListener("click", e => {
+            const b = e.target.closest("button[data-cat]");
+            if (b) selectCategory(b.dataset.cat);
+        });
+        renderCategoryTabs();
+        renderApps();
+        document.getElementById("stat-apps").textContent = appsData.length;
+        document.getElementById("stat-demo").textContent = appsData.filter(a => a.status === "Demo Tersedia").length;
     </script>
     <script>
         // Jumlah kunjungan dari GoatCounter; tetap tersembunyi jika gagal dimuat
