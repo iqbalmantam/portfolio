@@ -6,7 +6,8 @@ Live: https://iqbalmantam.github.io/portfolio/
 
 ## Struktur
 
-- `index.html`: halaman tunggal (Tailwind via CDN, ikon Lucide, font Plus Jakarta Sans). Daftar aplikasi ada di array `appsData`.
+- `index.html`: halaman tunggal (Tailwind via CDN, ikon Lucide, font Barlow). Daftar aplikasi ada di array `appsData`.
+- `img/`: gambar tiga karya unggulan di rak bagian atas halaman (WebP 960x600). Judul dan tautannya ditulis langsung di blok `rack` pada `index.html`.
 - `demo/rak-view/`, `demo/pic-racking/`, dan `demo/gudang-live/`: contoh untuk perusahaan logistik, **memakai data simulasi** (nama client, brand, PIC, dan lokasi fiktif).
 - `og-image.png`: gambar pratinjau (1200x630) saat link dibagikan di WhatsApp, LinkedIn, dan media sosial lain.
 
@@ -23,5 +24,7 @@ Edit array `appsData` di `index.html`. Setiap aplikasi punya field:
 | `icon` | Nama ikon dari [Lucide](https://lucide.dev/icons) |
 | `status`, `techStack` | Label status dan daftar teknologi |
 | `kegunaan`, `kelebihan`, `kemampuan` | Isi modal detail |
+
+Di tab "Semua" hanya aplikasi dalam `FIRST_IDS` yang tampil sampai tombol "Tampilkan semua" ditekan. Urutan tab diatur di `CATEGORY_ORDER`.
 
 Perubahan yang di-push ke branch `main` otomatis tayang lewat GitHub Pages.

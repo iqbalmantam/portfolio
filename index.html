@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iqbal Mantam: Aplikasi untuk UMKM dan Logistik</title>
     <meta name="description" content="Aplikasi bisnis siap pakai untuk UMKM dan dashboard custom untuk gudang dan logistik. Portfolio Iqbal Mantam: 22 aplikasi.">
-    <meta name="theme-color" content="#080C14">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://iqbalmantam.github.io/portfolio/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='.5' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EIM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231f4fbf'/%3E%3Crect x='10' y='48' width='44' height='6' fill='%23e8590c'/%3E%3Ctext x='32' y='39' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EIM%3C/text%3E%3C/svg%3E">
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
@@ -26,11 +26,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
-                    colors: { darkbg: '#080C14', cardbg: '#111827' },
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+                    colors: { beton: '#EEF0F2', tinta: '#14213D', redup: '#4A5568', rak: '#1F4FBF', balok: '#E8590C', garis: '#D5DAE1', wa: '#12733F' },
+                    fontFamily: { sans: ['Barlow', 'sans-serif'], display: ['Barlow Semi Condensed', 'Barlow', 'sans-serif'] }
                 }
             }
         }
@@ -38,214 +37,217 @@
     <!-- Google Fonts & Lucide Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@0.525.0"></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #080C14; color: #F3F4F6; }
-        .glass-card { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .app-card { transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
-        .app-card:hover { border-color: rgba(99, 102, 241, 0.45); box-shadow: 0 15px 35px -10px rgba(79, 70, 229, 0.25); transform: translateY(-2px); }
-        :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
-        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-        html { color-scheme: dark; scroll-behavior: smooth; }
+        body { font-family: 'Barlow', sans-serif; background-color: #EEF0F2; color: #14213D; }
+        h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif; text-wrap: balance; }
+        :focus-visible { outline: 3px solid #1F4FBF; outline-offset: 2px; }
+        html { color-scheme: light; scroll-behavior: smooth; }
         button, a[href] { cursor: pointer; }
-        h1, h2, h3 { text-wrap: balance; }
-        #search-input:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; border-color: #818cf8; }
         #category-tabs { scrollbar-width: none; -ms-overflow-style: none; }
         #category-tabs::-webkit-scrollbar { display: none; }
         @media (max-width: 767px) { #category-tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); } }
-        /* Laptop pendek: padatkan hero supaya kartu solusi sudah terlihat di layar pertama */
+
+        /* Rak gudang: tiang biru berlubang, balok oranye, garis lantai kuning */
+        .rack { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-right: 10px; border-bottom: 6px solid #F5B700; }
+        .rack::after, .slot::before { content: ''; position: absolute; top: 0; bottom: 0; width: 10px; background: radial-gradient(circle, #EEF0F2 1.5px, transparent 2px) 0 0 / 10px 14px, #1F4FBF; }
+        .rack::after { right: 0; }
+        .slot { position: relative; display: flex; flex-direction: column; padding: 16px 0 14px 10px; color: #14213D; }
+        .slot::before { left: 0; }
+        .pallet { display: block; margin: 0 14px; background: #fff; border: 1px solid #B9C1CD; border-bottom: 0; padding: 4px 4px 0; transition: transform .2s ease; animation: taruh .6s cubic-bezier(.2, .7, .3, 1) backwards; }
+        .slot:nth-child(2) .pallet { animation-delay: .12s; }
+        .slot:nth-child(3) .pallet { animation-delay: .24s; }
+        .slot:hover .pallet, .slot:focus-visible .pallet { transform: translateY(-5px); }
+        .pallet img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+        .beam { display: block; height: 12px; background: #E8590C; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); position: relative; z-index: 1; }
+        .slot:focus-visible { outline-offset: -3px; }
+        @keyframes taruh { from { transform: translateY(-14px); } to { transform: translateY(0); } }
+        @media (min-width: 1024px) { .rack { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        /* Laptop pendek: padatkan hero supaya seluruh rak terlihat di layar pertama */
         @media (min-width: 1024px) and (max-height: 820px) {
             main { padding-top: 1.5rem !important; }
-            .hero-block { margin-bottom: 1.75rem !important; }
-            .hero-block h1 { font-size: 3rem; margin-bottom: .5rem; }
-            .hero-block p { font-size: 1rem; }
-            .hero-stats { margin-top: 1rem; }
-            #solusi { scroll-margin-top: 5rem; }
+            .hero-block h1 { font-size: 3rem; }
+            .hero-top { margin-bottom: 1rem !important; }
         }
-        .glow-effect { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(0, 0, 0, 0) 70%); border-radius: 50%; pointer-events: none; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 </head>
-<body class="min-h-screen flex flex-col relative overflow-x-hidden text-slate-200">
+<body class="min-h-screen flex flex-col overflow-x-hidden">
 
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:text-sm focus:font-semibold">Lewati ke konten</a>
-
-    <!-- Background Ambient Glows -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none" style="z-index:-1" aria-hidden="true">
-        <div class="glow-effect top-[-100px] left-[-100px]"></div>
-        <div class="glow-effect top-[30%] right-[-100px]"></div>
-    </div>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-rak focus:text-white focus:text-sm focus:font-semibold">Lewati ke konten</a>
 
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-800/80 px-4 sm:px-6 py-4">
-        <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20">
-                    IM
-                </div>
+    <header class="sticky top-0 z-40 w-full bg-white border-b border-garis px-4 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-rak border-b-4 border-balok flex items-center justify-center font-display font-bold text-lg text-white" aria-hidden="true">IM</div>
                 <div>
-                    <div class="font-bold text-lg text-white leading-none">iqbalmantam</div>
-                    <p class="text-sm text-slate-400 mt-1 flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span> Aplikasi bisnis
-                    </p>
+                    <div class="font-display font-bold text-xl leading-none">iqbalmantam</div>
+                    <p class="text-sm text-redup mt-1 leading-none">Aplikasi bisnis</p>
                 </div>
             </div>
-
-            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20tertarik%20dengan%20aplikasi%20Anda." target="_blank" rel="noopener noreferrer" aria-label="Hubungi Iqbal lewat WhatsApp" class="px-4 min-h-[44px] whitespace-nowrap text-sm font-semibold rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-2">
+            <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20tertarik%20dengan%20aplikasi%20Anda." target="_blank" rel="noopener noreferrer" aria-label="Hubungi saya lewat WhatsApp" class="px-4 min-h-[44px] whitespace-nowrap text-base font-semibold rounded-md bg-wa hover:brightness-110 text-white transition flex items-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Hubungi saya</span>
+                <span>Hubungi<span class="hidden min-[360px]:inline"> saya</span></span>
             </a>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main id="main" class="flex-grow max-w-7xl 2xl:max-w-[1440px] w-full mx-auto px-6 py-10 lg:py-14">
-        
-        <!-- Hero Section -->
-        <div class="hero-block text-center max-w-3xl lg:max-w-4xl mx-auto mb-10 lg:mb-12">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-4">
-                <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Portfolio aplikasi web &amp; desktop
+    <main id="main" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-10">
+
+        <!-- Hero: karya unggulan di atas rak -->
+        <div class="hero-block mb-16">
+            <div class="hero-top flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 mb-6">
+                <div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-3">Aplikasi untuk usaha dan gudang Anda</h1>
+                    <p class="text-lg text-redup leading-relaxed max-w-2xl">Saya Iqbal Mantam. Saya membuat aplikasi bisnis siap pakai untuk UMKM, serta dashboard sesuai pesanan untuk gudang dan perusahaan logistik.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                    <a href="#solusi" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-rak hover:brightness-110 text-white">Lihat solusi dan harga</a>
+                    <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta"><i data-lucide="truck" class="w-5 h-5"></i><span>Coba demo logistik</span></a>
+                </div>
             </div>
-            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
-                Ekosistem Aplikasi <br class="hidden sm:inline">
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 to-blue-400">
-                    untuk UMKM &amp; Logistik
-                </span>
-            </h1>
-            <p class="text-slate-300 font-medium text-sm md:text-base lg:text-lg leading-relaxed mb-1">
-                Dibuat dan dikembangkan oleh Iqbal Mantam
-            </p>
-            <p class="text-slate-400 text-sm md:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto">
-                Aplikasi bisnis siap pakai untuk UMKM, dan dashboard serta aplikasi custom untuk gudang dan perusahaan logistik.
-            </p>
-            <div class="hero-actions flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
-                <a href="#solusi" class="inline-flex items-center justify-center gap-2 px-5 lg:px-7 min-h-[44px] lg:min-h-[48px] rounded-xl text-sm lg:text-base font-semibold bg-blue-600 hover:bg-blue-500 text-white transition w-full sm:w-auto">
-                    <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i><span>Lihat solusi</span>
+            <div class="rack">
+                <a class="slot" href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer">
+                    <span class="pallet"><img src="img/aplikasi-bisnis.webp" width="960" height="600" alt="Dasbor penjualan di Aplikasi Bisnis"></span>
+                    <span class="beam" aria-hidden="true"></span>
+                    <span class="block px-4 pt-3">
+                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Aplikasi Bisnis<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
+                        <span class="block text-base text-redup leading-snug mt-1">Karyawan, keuangan, penjualan, aset, dan media sosial</span>
+                    </span>
                 </a>
-                <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-5 lg:px-7 min-h-[44px] lg:min-h-[48px] rounded-xl text-sm lg:text-base font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition w-full sm:w-auto">
-                    <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i><span>Coba demo logistik</span>
+                <a class="slot" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer">
+                    <span class="pallet"><img src="img/gudang-live.webp" width="960" height="600" alt="Peta gudang isometrik dengan truk di dock pada Gudang Live"></span>
+                    <span class="beam" aria-hidden="true"></span>
+                    <span class="block px-4 pt-3">
+                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Gudang Live<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
+                        <span class="block text-base text-redup leading-snug mt-1">Truk, dock, dan rencana kedatangan (data simulasi)</span>
+                    </span>
+                </a>
+                <a class="slot" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer">
+                    <span class="pallet"><img src="img/peta-rak.webp" width="960" height="600" alt="Peta kapasitas rak berwarna per client pada Peta Rak Gudang"></span>
+                    <span class="beam" aria-hidden="true"></span>
+                    <span class="block px-4 pt-3">
+                        <span class="flex items-center justify-between gap-3 font-display font-bold text-2xl leading-tight">Peta Rak Gudang<i data-lucide="external-link" class="w-5 h-5 shrink-0 text-rak"></i></span>
+                        <span class="block text-base text-redup leading-snug mt-1">Isi dan rencana tambahan rak (data simulasi)</span>
+                    </span>
                 </a>
             </div>
-            <dl class="hero-stats grid grid-cols-3 gap-3 lg:gap-4 mt-8 max-w-md mx-auto" aria-label="Ringkasan portfolio">
-                <div class="rounded-xl glass-card py-3"><dd id="stat-apps" class="text-xl lg:text-2xl font-extrabold text-white">22</dd><dt class="text-sm lg:text-sm text-slate-400">Aplikasi</dt></div>
-                <div class="rounded-xl glass-card py-3"><dd id="stat-cats" class="text-xl lg:text-2xl font-extrabold text-white">6</dd><dt class="text-sm lg:text-sm text-slate-400">Kategori</dt></div>
-                <div class="rounded-xl glass-card py-3"><dd id="stat-demo" class="text-xl lg:text-2xl font-extrabold text-white">4</dd><dt class="text-sm lg:text-sm text-slate-400">Demo langsung</dt></div>
-            </dl>
+            <p class="text-base text-redup mt-3"><span id="stat-apps">22</span> aplikasi, termasuk <span id="stat-demo">4</span> demo yang bisa langsung dicoba.</p>
         </div>
 
         <!-- Solusi: dua penawaran utama -->
-        <section id="solusi" aria-labelledby="solusi-title" class="mb-14 scroll-mt-24">
-            <h2 id="solusi-title" class="text-xl md:text-2xl lg:text-3xl font-extrabold text-white text-center mb-2">Pilih solusi untuk bisnis Anda</h2>
-            <p class="text-center text-slate-400 text-sm lg:text-base mb-8 lg:mb-10">Dua cara saya membantu: aplikasi siap pakai, atau dibuatkan sesuai kebutuhan.</p>
+        <section id="solusi" aria-labelledby="solusi-title" class="mb-16 scroll-mt-24">
+            <h2 id="solusi-title" class="text-3xl lg:text-4xl font-bold mb-2">Pilih solusi untuk bisnis Anda</h2>
+            <p class="text-redup text-lg mb-6">Dua cara saya membantu: aplikasi siap pakai, atau dibuatkan sesuai kebutuhan.</p>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-                <div class="glass-card rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col">
-                    <span class="self-start px-3 py-1 rounded-full text-sm font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 mb-4">Untuk UMKM</span>
-                    <h3 class="text-xl lg:text-2xl font-extrabold text-white mb-2">Aplikasi Bisnis Siap Pakai</h3>
-                    <p class="text-slate-300 text-sm lg:text-base leading-relaxed mb-4">Lima aplikasi desktop Windows untuk mengelola usaha Anda sendiri. Sekali bayar, tanpa langganan.</p>
-                    <ul class="space-y-2 lg:space-y-2.5 text-sm lg:text-base text-slate-300 mb-6">
-                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">HRMS:</strong> payroll PPh 21 dan BPJS, absensi, cuti, THR, dan pesangon</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Finance:</strong> jurnal otomatis, laba rugi, neraca, arus kas, dan PPh 23</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Sales:</strong> CRM, penawaran PDF, pipeline, dan komisi</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Asset:</strong> label QR, audit fisik, dan jadwal servis</span></li>
-                        <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Sosmed:</strong> kalender konten dan analitik tanpa API</span></li>
+                <div class="bg-white border border-garis rounded-lg p-5 sm:p-8 flex flex-col">
+                    <h3 class="text-2xl lg:text-3xl font-bold mb-2">Aplikasi bisnis siap pakai untuk UMKM</h3>
+                    <p class="text-redup text-base leading-relaxed mb-4">Lima aplikasi desktop Windows untuk mengelola usaha Anda sendiri. Sekali bayar, tanpa langganan.</p>
+                    <ul class="space-y-2.5 text-base mb-6">
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>HRMS:</strong> payroll PPh 21 dan BPJS, absensi, cuti, THR, dan pesangon</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Finance:</strong> jurnal otomatis, laba rugi, neraca, arus kas, dan PPh 23</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Sales:</strong> CRM, penawaran PDF, pipeline, dan komisi</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Asset:</strong> label QR, audit fisik, dan jadwal servis</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span><strong>Sosmed:</strong> kalender konten dan analitik tanpa API</span></li>
                     </ul>
-                    <div class="rounded-xl bg-slate-900/60 border border-slate-700/60 p-4 mb-6">
+                    <div class="border-t-2 border-tinta pt-3 mb-6 mt-auto">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
-                            <span class="text-slate-300 text-sm">Satu aplikasi</span>
-                            <span class="text-white font-extrabold text-lg">Rp100.000</span>
+                            <span class="text-base">Satu aplikasi</span>
+                            <span class="font-display font-bold text-2xl">Rp100.000</span>
                         </div>
-                        <div class="flex flex-wrap items-baseline justify-between gap-2 mt-2">
-                            <span class="text-slate-300 text-sm">Paket 5 aplikasi <span class="text-emerald-300">(hemat Rp150.000)</span></span>
-                            <span class="text-white font-extrabold text-lg">Rp350.000</span>
+                        <div class="flex items-start justify-between gap-3 mt-2">
+                            <span class="text-base">Paket 5 aplikasi <span class="block text-wa font-semibold">Hemat Rp150.000</span></span>
+                            <span class="font-display font-bold text-2xl">Rp350.000</span>
                         </div>
-                        <p class="text-slate-400 text-sm mt-3">Diberikan sebagaimana adanya, dengan lisensi atas nama pembeli.</p>
+                        <p class="text-redup text-sm mt-3">Diberikan sebagaimana adanya, dengan lisensi atas nama pembeli.</p>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3 mt-auto">
-                        <a href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-semibold transition flex-1 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Coba demo</a>
-                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20mau%20pesan%20paket%205%20aplikasi%20bisnis%20%28Rp350.000%29." target="_blank" rel="noopener noreferrer" aria-label="Pesan paket aplikasi bisnis lewat WhatsApp" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-semibold transition flex-1 bg-emerald-600 hover:bg-emerald-500 text-white">Pesan via WhatsApp</a>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="https://iqbalmantam.github.io/Mantam-product/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta flex-1">Coba demo</a>
+                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20mau%20pesan%20paket%205%20aplikasi%20bisnis%20%28Rp350.000%29." target="_blank" rel="noopener noreferrer" aria-label="Pesan via WhatsApp: paket aplikasi bisnis" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-wa hover:brightness-110 text-white flex-1">Pesan via WhatsApp</a>
                     </div>
                 </div>
 
-                <div class="glass-card rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col">
-                    <span class="self-start px-3 py-1 rounded-full text-sm font-semibold bg-blue-500/10 border border-blue-500/30 text-blue-300 mb-4">Untuk perusahaan logistik</span>
-                    <h3 class="text-xl lg:text-2xl font-extrabold text-white mb-2">Dashboard dan Aplikasi Custom untuk Gudang</h3>
-                    <p class="text-slate-300 text-sm lg:text-base leading-relaxed mb-4">Dibuat sesuai proses operasional Anda, dari pemantauan harian sampai analisis. Contoh yang pernah saya bangun (demo memakai data simulasi):</p>
-                    <ul class="space-y-2 text-sm lg:text-base text-slate-200 mb-4">
-                    <li><a href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 hover:border-indigo-400 hover:text-white transition"><span>Audit racking dengan data inspeksi per PIC</span><i data-lucide="external-link" class="w-4 h-4 shrink-0 text-slate-400"></i></a></li>
-                    <li><a href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 hover:border-indigo-400 hover:text-white transition"><span>Peta kapasitas rak: sekarang dan rencana tambahan</span><i data-lucide="external-link" class="w-4 h-4 shrink-0 text-slate-400"></i></a></li>
-                    <li><a href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 hover:border-indigo-400 hover:text-white transition"><span>Simulasi gudang: truk, dock, dan pengiriman</span><i data-lucide="external-link" class="w-4 h-4 shrink-0 text-slate-400"></i></a></li>
+                <div class="bg-white border border-garis rounded-lg p-5 sm:p-8 flex flex-col">
+                    <h3 class="text-2xl lg:text-3xl font-bold mb-2">Dashboard sesuai pesanan untuk gudang</h3>
+                    <p class="text-redup text-base leading-relaxed mb-3">Dibuat mengikuti proses operasional Anda, dari pemantauan harian sampai analisis. Contoh yang pernah saya bangun (demo memakai data simulasi):</p>
+                    <ul class="border-t border-garis text-base mb-4">
+                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Audit racking dengan data inspeksi per PIC</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
+                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Peta kapasitas rak: sekarang dan rencana tambahan</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
+                        <li class="border-b border-garis"><a href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 min-h-[48px] py-2.5 text-rak font-semibold hover:underline underline-offset-4"><span>Simulasi gudang: truk, dock, dan pengiriman</span><i data-lucide="external-link" class="w-4 h-4 shrink-0"></i></a></li>
                     </ul>
-                    <ul class="space-y-2 lg:space-y-2.5 text-sm lg:text-base text-slate-300 mb-6">
-                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span>Denah gudang 3D untuk tata letak</span></li>
-                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span>Org chart dan analisis span of control</span></li>
-                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i><span>Dashboard berita logistik dan tes kompetensi kandidat logistik</span></li>
+                    <ul class="space-y-2.5 text-base mb-6">
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Denah gudang 3D untuk tata letak</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Org chart dan analisis span of control</span></li>
+                        <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 text-wa"></i><span>Dashboard berita logistik dan tes kompetensi kandidat logistik</span></li>
                     </ul>
-                    <div class="rounded-xl bg-slate-900/60 border border-slate-700/60 p-4 mb-6">
-                        <p class="text-white font-semibold text-sm">Harga sesuai kebutuhan</p>
-                        <p class="text-slate-400 text-sm mt-1">Ceritakan proses dan data yang Anda punya, lalu saya sampaikan penawarannya.</p>
+                    <div class="border-t-2 border-tinta pt-3 mb-6 mt-auto">
+                        <p class="font-display font-bold text-2xl">Harga sesuai kebutuhan</p>
+                        <p class="text-redup text-sm mt-1">Ceritakan proses dan data yang Anda punya, lalu saya sampaikan penawarannya.</p>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3 mt-auto">
-                        <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-semibold transition flex-1 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Lihat contoh</a>
-                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20dari%20perusahaan%20logistik%20dan%20ingin%20berdiskusi%20tentang%20dashboard%20atau%20aplikasi%20custom%20untuk%20gudang." target="_blank" rel="noopener noreferrer" aria-label="Diskusi kebutuhan logistik lewat WhatsApp" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-sm font-semibold transition flex-1 bg-emerald-600 hover:bg-emerald-500 text-white">Diskusi via WhatsApp</a>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#semua-aplikasi" onclick="selectCategory('Logistik &amp; Gudang')" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-white hover:bg-beton text-tinta border border-tinta flex-1">Lihat contoh</a>
+                        <a href="https://wa.me/6289623291732?text=Halo%20Iqbal%2C%20saya%20dari%20perusahaan%20logistik%20dan%20ingin%20berdiskusi%20tentang%20dashboard%20atau%20aplikasi%20custom%20untuk%20gudang." target="_blank" rel="noopener noreferrer" aria-label="Diskusi via WhatsApp: kebutuhan logistik" class="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-md text-base font-semibold transition bg-wa hover:brightness-110 text-white flex-1">Diskusi via WhatsApp</a>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <h2 id="semua-aplikasi" class="text-xl md:text-2xl lg:text-3xl font-extrabold text-white text-center mb-6 lg:mb-8 scroll-mt-24">Semua aplikasi</h2>
+        <h2 id="semua-aplikasi" class="text-3xl lg:text-4xl font-bold mb-5 scroll-mt-24">Semua aplikasi</h2>
 
         <!-- Filter & Search Controls -->
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto px-1 pt-1 pb-2 md:pb-1" id="category-tabs" role="group" aria-label="Filter kategori"></div>
-
-            <div class="relative w-full md:w-72 lg:w-80">
-                <i data-lucide="search" class="w-4 h-4 absolute z-10 pointer-events-none left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <div class="flex flex-col gap-3 mb-5">
+            <div class="relative w-full md:w-96">
+                <i data-lucide="search" class="w-5 h-5 absolute z-10 pointer-events-none left-3.5 top-1/2 -translate-y-1/2 text-redup"></i>
                 <label for="search-input" class="sr-only">Cari aplikasi</label>
-                <input type="search" id="search-input" autocomplete="off" oninput="renderApps()" placeholder="Cari nama atau kata kunci" 
-                    class="w-full pl-10 pr-4 py-3 rounded-xl glass-card text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition">
+                <input type="search" id="search-input" autocomplete="off" oninput="renderApps()" placeholder="Cari nama atau kata kunci"
+                    class="w-full pl-11 pr-4 min-h-[48px] rounded-md bg-white border border-slate-500 text-base text-tinta placeholder-slate-500">
             </div>
+            <div class="flex items-center gap-2 overflow-x-auto md:flex-wrap w-full px-1 py-1" id="category-tabs" role="group" aria-label="Filter kategori"></div>
         </div>
 
-        <p id="result-count" class="text-sm text-slate-400 mb-4" role="status" aria-live="polite"></p>
+        <p id="result-count" class="text-sm text-redup mb-3" role="status" aria-live="polite"></p>
 
-        <!-- App Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 lg:gap-6 min-h-[480px]" id="apps-grid"></div>
+        <!-- Daftar aplikasi -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 content-start gap-x-10 bg-white border border-garis rounded-lg px-4 sm:px-6 min-h-[320px]" id="apps-grid"></div>
         <noscript>
-            <p class="text-slate-400 text-sm mb-3">Aktifkan JavaScript untuk tampilan lengkap. Daftar aplikasi:</p>
-            <ul class="list-disc list-inside space-y-1 text-sm">
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Mantam-product/" rel="noopener noreferrer">Aplikasi Bisnis</a></li>
-                <li><a class="text-indigo-300 underline" href="https://testirt.streamlit.app/" rel="noopener noreferrer">IRT Test</a></li>
-                <li><a class="text-indigo-300 underline" href="https://testonlinekandidat.streamlit.app/" rel="noopener noreferrer">Test Kandidat Logistik</a></li>
-                <li><a class="text-indigo-300 underline" href="https://kepribadian.streamlit.app/" rel="noopener noreferrer">Test Kepribadian</a></li>
-                <li><a class="text-indigo-300 underline" href="https://mantam-excel.streamlit.app/" rel="noopener noreferrer">Smart AI Excel Summarizer</a></li>
-                <li><a class="text-indigo-300 underline" href="https://pemilah-cv.streamlit.app/" rel="noopener noreferrer">Smart CV Screener</a></li>
-                <li><a class="text-indigo-300 underline" href="https://ai-mantam-interview.streamlit.app/" rel="noopener noreferrer">AI Interview Assistant</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/3D-Studio/" rel="noopener noreferrer">Denah 3D Studio</a></li>
-                <li><a class="text-indigo-300 underline" href="https://bacabuku.streamlit.app/" rel="noopener noreferrer">Baca Buku</a></li>
-                <li><a class="text-indigo-300 underline" href="https://mantam-searchrepo.streamlit.app/" rel="noopener noreferrer">Repo Search</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Studio-Editor/" rel="noopener noreferrer">Studio Editor</a></li>
-                <li><a class="text-indigo-300 underline" href="https://berita-terkini.streamlit.app/" rel="noopener noreferrer">Berita International</a></li>
-                <li><a class="text-indigo-300 underline" href="https://logistics-news.streamlit.app/" rel="noopener noreferrer">Logistics News</a></li>
-                <li><a class="text-indigo-300 underline" href="https://devils-mantam.streamlit.app/" rel="noopener noreferrer">Devil&#39;s Advocate</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/remi/" rel="noopener noreferrer">Kartu Remi</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Ramalan/" rel="noopener noreferrer">Ramalan Pitutur</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Ghost-hunter/" rel="noopener noreferrer">Ghost Detector Pro</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Mantam-Info/" rel="noopener noreferrer">Mantam Info</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/Mantam-message/" rel="noopener noreferrer">Pesan Titik</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" rel="noopener noreferrer">Peta Rak Gudang</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" rel="noopener noreferrer">Audit Racking per PIC</a></li>
-                <li><a class="text-indigo-300 underline" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" rel="noopener noreferrer">Gudang Live</a></li>
+            <p class="text-redup text-base mt-4 mb-3">Aktifkan JavaScript untuk tampilan lengkap. Daftar aplikasi:</p>
+            <ul class="list-disc list-inside space-y-1 text-base">
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-product/" rel="noopener noreferrer">Aplikasi Bisnis</a></li>
+                <li><a class="text-rak underline" href="https://testirt.streamlit.app/" rel="noopener noreferrer">IRT Test</a></li>
+                <li><a class="text-rak underline" href="https://testonlinekandidat.streamlit.app/" rel="noopener noreferrer">Test Kandidat Logistik</a></li>
+                <li><a class="text-rak underline" href="https://kepribadian.streamlit.app/" rel="noopener noreferrer">Test Kepribadian</a></li>
+                <li><a class="text-rak underline" href="https://mantam-excel.streamlit.app/" rel="noopener noreferrer">Smart AI Excel Summarizer</a></li>
+                <li><a class="text-rak underline" href="https://pemilah-cv.streamlit.app/" rel="noopener noreferrer">Smart CV Screener</a></li>
+                <li><a class="text-rak underline" href="https://ai-mantam-interview.streamlit.app/" rel="noopener noreferrer">AI Interview Assistant</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/3D-Studio/" rel="noopener noreferrer">Denah 3D Studio</a></li>
+                <li><a class="text-rak underline" href="https://bacabuku.streamlit.app/" rel="noopener noreferrer">Baca Buku</a></li>
+                <li><a class="text-rak underline" href="https://mantam-searchrepo.streamlit.app/" rel="noopener noreferrer">Repo Search</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Studio-Editor/" rel="noopener noreferrer">Studio Editor</a></li>
+                <li><a class="text-rak underline" href="https://berita-terkini.streamlit.app/" rel="noopener noreferrer">Berita International</a></li>
+                <li><a class="text-rak underline" href="https://logistics-news.streamlit.app/" rel="noopener noreferrer">Logistics News</a></li>
+                <li><a class="text-rak underline" href="https://devils-mantam.streamlit.app/" rel="noopener noreferrer">Devil&#39;s Advocate</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/remi/" rel="noopener noreferrer">Kartu Remi</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Ramalan/" rel="noopener noreferrer">Ramalan Pitutur</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Ghost-hunter/" rel="noopener noreferrer">Ghost Detector Pro</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-Info/" rel="noopener noreferrer">Mantam Info</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/Mantam-message/" rel="noopener noreferrer">Pesan Titik</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/rak-view/" rel="noopener noreferrer">Peta Rak Gudang</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/pic-racking/" rel="noopener noreferrer">Audit Racking per PIC</a></li>
+                <li><a class="text-rak underline" href="https://iqbalmantam.github.io/portfolio/demo/gudang-live/" rel="noopener noreferrer">Gudang Live</a></li>
             </ul>
         </noscript>
 
     </main>
 
     <!-- Detail Modal -->
-    <div id="app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md hidden transition-opacity duration-300">
-        <div class="glass-card w-full max-w-2xl rounded-2xl p-6 md:p-8 relative border border-indigo-500/30 shadow-2xl bg-slate-900/95 text-slate-200 max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button type="button" onclick="closeModal()" aria-label="Tutup detail" class="absolute top-3 right-3 w-11 h-11 inline-flex items-center justify-center text-slate-400 hover:text-white rounded-lg bg-slate-800/50 hover:bg-slate-800 transition">
+    <div id="app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 hidden">
+        <div class="w-full max-w-2xl rounded-lg p-5 md:p-8 relative bg-white border-t-8 border-balok shadow-2xl max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" onclick="closeModal()" aria-label="Tutup detail" class="absolute top-3 right-3 w-11 h-11 inline-flex items-center justify-center text-tinta rounded-md bg-beton hover:bg-garis transition">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="modal-content"></div>
@@ -253,9 +255,9 @@
     </div>
 
     <!-- Footer -->
-    <footer class="mt-16 border-t border-slate-800/80 glass-card py-6 px-6 text-center text-sm text-slate-400">
-        © 2026 Iqbal Mantam • Portfolio Aplikasi UMKM &amp; Logistik
-        <span id="visitor-box" class="hidden"> • <span id="visitor-count">0</span> kunjungan</span>
+    <footer class="mt-16 bg-tinta text-white py-8 px-6 text-center text-base">
+        <p>© 2026 Iqbal Mantam. Aplikasi untuk UMKM dan logistik.</p>
+        <p id="visitor-box" class="hidden text-slate-300 text-sm mt-1"><span id="visitor-count">0</span> kunjungan</p>
     </footer>
 
     <script>
@@ -669,7 +671,6 @@
             renderApps();
             const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setT("stat-apps", appsData.length);
-            setT("stat-cats", new Set(appsData.map(a => a.category)).size);
             setT("stat-demo", appsData.filter(a => a.status === "Demo Tersedia").length);
             lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
             const tabs = document.getElementById("category-tabs");
@@ -687,8 +688,8 @@
             const container = document.getElementById("category-tabs");
             if (!container) return;
             container.innerHTML = categories.map(cat => `
-                <button type="button" data-cat="${cat}" aria-pressed="${cat === currentCategory}" class="px-4 min-h-[44px] rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${cat === currentCategory ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25' : 'glass-card text-slate-400 hover:text-white border border-slate-800'}">
-                    ${cat} <span class="opacity-70 font-medium">${cat === "Semua" ? appsData.length : appsData.filter(a => a.category === cat).length}</span>
+                <button type="button" data-cat="${cat}" aria-pressed="${cat === currentCategory}" class="px-4 min-h-[44px] rounded-md text-base font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${cat === currentCategory ? 'bg-tinta text-white border-tinta' : 'bg-white text-tinta border-garis hover:border-tinta'}">
+                    ${cat} <span class="font-medium ${cat === currentCategory ? 'text-slate-300' : 'text-redup'}">${cat === "Semua" ? appsData.length : appsData.filter(a => a.category === cat).length}</span>
                 </button>
             `).join('');
         }
@@ -729,37 +730,26 @@
             const counter = document.getElementById("result-count");
             if (counter) counter.textContent = (collapsed ? "Menampilkan " : "") + shown.length + " dari " + appsData.length + " aplikasi";
             if (!filtered.length) {
-                container.innerHTML = '<div class="col-span-full text-center py-16 text-slate-400 text-sm"><p class="mb-4">Tidak ada aplikasi yang cocok dengan pencarian Anda.</p><button type="button" onclick="resetFilters()" class="px-5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">Reset filter</button></div>';
+                container.innerHTML = '<div class="col-span-full text-center py-16 text-redup text-base"><p class="mb-4">Tidak ada aplikasi yang cocok dengan pencarian Anda.</p><button type="button" onclick="resetFilters()" class="px-5 min-h-[44px] rounded-md bg-tinta text-white font-semibold text-base">Reset filter</button></div>';
                 return;
             }
 
             container.innerHTML = shown.map(app => `
-                <div class="app-card glass-card rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                                <i data-lucide="${app.icon || 'app-window'}" class="w-5 h-5"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full text-sm font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">${app.category}</span>
+                <article class="app-card flex gap-3 sm:gap-4 py-5 border-b border-garis">
+                    <i data-lucide="${app.icon || 'app-window'}" class="w-6 h-6 mt-0.5 shrink-0 text-rak"></i>
+                    <div class="flex-1 min-w-0 flex flex-col">
+                        <h3 class="text-2xl font-bold leading-tight">${app.title}</h3>
+                        <p class="text-sm text-redup">${app.category}</p>
+                        <p class="text-base leading-relaxed mt-1.5 mb-3">${app.desc}</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-auto">
+                            <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-md border border-rak text-rak hover:bg-rak hover:text-white font-semibold text-base transition"><span>Buka aplikasi</span><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                            <button type="button" onclick="openModal('${app.id}')" aria-label="Detail ${app.title}" class="inline-flex items-center justify-center px-4 min-h-[44px] rounded-md text-tinta hover:bg-beton font-semibold text-base underline underline-offset-4 transition">Detail</button>
                         </div>
-                        <h3 class="text-lg lg:text-xl font-bold text-white mb-2">${app.title}</h3>
-                        <p class="text-slate-300 text-sm lg:text-[15px] leading-relaxed mb-5">${app.desc}</p>
                     </div>
-                    
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="openModal('${app.id}')" aria-label="Lihat detail ${app.title}" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm flex items-center justify-center gap-1.5 transition border border-slate-700">
-                            <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-400"></i>
-                            <span>Detail</span>
-                        </button>
-                        <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka ${app.title} di tab baru" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition shadow-lg shadow-indigo-600/20">
-                            <span>Buka aplikasi</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-                </div>
+                </article>
             `).join('') + (collapsed ? `
-                <div class="col-span-full flex justify-center">
-                    <button type="button" onclick="showAllApps()" class="w-full sm:w-auto px-6 min-h-[48px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">Tampilkan semua ${filtered.length} aplikasi</button>
+                <div class="col-span-full flex justify-center py-5">
+                    <button type="button" onclick="showAllApps()" class="w-full sm:w-auto px-6 min-h-[48px] rounded-md bg-tinta hover:brightness-125 text-white font-semibold text-base transition">Tampilkan semua ${filtered.length} aplikasi</button>
                 </div>` : '');
             lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
         }
@@ -777,57 +767,45 @@
 
             const modalContent = document.getElementById("modal-content");
             modalContent.innerHTML = `
-                <div class="flex items-start justify-between mb-6 pr-12">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg">
-                            <i data-lucide="${app.icon || 'app-window'}" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="px-2.5 py-0.5 rounded-full text-sm font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">${app.category}</span>
-                                <span class="px-2 py-0.5 rounded-full text-sm font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${app.status || 'Aktif'}</span>
-                            </div>
-                            <h3 id="modal-title" class="text-xl font-extrabold text-white">${app.title}</h3>
-                        </div>
-                    </div>
+                <div class="pr-12 mb-4">
+                    <h3 id="modal-title" class="text-3xl font-bold leading-tight">${app.title}</h3>
+                    <p class="text-base text-redup mt-1">${app.category}, ${(app.status || 'Aktif').toLowerCase()}</p>
                 </div>
 
-                <div class="mb-6 flex flex-wrap gap-1.5">
-                    <span class="text-sm font-semibold text-slate-400 mr-2 flex items-center">Teknologi:</span>
-                    ${(app.techStack || []).map(t => `<span class="px-2.5 py-1 rounded-lg text-sm font-medium bg-slate-800 text-indigo-300 border border-slate-700">${t}</span>`).join('')}
+                <div class="mb-5 flex flex-wrap items-center gap-1.5">
+                    <span class="text-sm font-semibold text-redup mr-1">Teknologi:</span>
+                    ${(app.techStack || []).map(t => `<span class="px-2.5 py-1 rounded text-sm bg-beton">${t}</span>`).join('')}
                 </div>
 
-                <div class="space-y-4 text-sm text-slate-300 mb-8">
-                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60">
-                        <h4 class="font-bold text-indigo-400 flex items-center gap-2 mb-1.5 text-sm">
-                            <i data-lucide="target" class="w-4 h-4"></i> Kegunaan Utama
+                <div class="space-y-4 text-base leading-relaxed mb-8">
+                    <div class="border-t border-garis pt-4">
+                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
+                            <i data-lucide="target" class="w-5 h-5 text-rak"></i> Kegunaan utama
                         </h4>
-                        <p class="text-sm text-slate-300 leading-relaxed">${app.kegunaan}</p>
+                        <p>${app.kegunaan}</p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60">
-                        <h4 class="font-bold text-emerald-400 flex items-center gap-2 mb-1.5 text-sm">
-                            <i data-lucide="circle-check" class="w-4 h-4"></i> Kelebihan & Nilai Tambah
+                    <div class="border-t border-garis pt-4">
+                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
+                            <i data-lucide="circle-check" class="w-5 h-5 text-rak"></i> Kelebihan
                         </h4>
-                        <p class="text-sm text-slate-300 leading-relaxed">${app.kelebihan}</p>
+                        <p>${app.kelebihan}</p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60">
-                        <h4 class="font-bold text-sky-300 flex items-center gap-2 mb-2 text-sm">
-                            <i data-lucide="cpu" class="w-4 h-4"></i> Kemampuan & Fitur Teknis
+                    <div class="border-t border-garis pt-4">
+                        <h4 class="font-display font-bold text-xl flex items-center gap-2 mb-1.5">
+                            <i data-lucide="list-checks" class="w-5 h-5 text-rak"></i> Kemampuan
                         </h4>
-                        <ul class="list-disc list-inside space-y-2 text-sm text-slate-300">
+                        <ul class="list-disc pl-5 space-y-1.5">
                             ${(app.kemampuan || []).map(k => `<li>${k}</li>`).join('')}
                         </ul>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="closeModal()" class="w-1/2 min-h-[44px] py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition border border-slate-700">
-                        Tutup
-                    </button>
-                    <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka ${app.title} di tab baru" class="w-1/2 min-h-[44px] py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-600/30">
-                        <span>Buka Aplikasi</span>
+                    <button type="button" onclick="closeModal()" class="w-1/2 min-h-[48px] rounded-md bg-white border border-tinta text-tinta font-semibold text-base">Tutup</button>
+                    <a href="${app.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka aplikasi ${app.title} di tab baru" class="w-1/2 min-h-[48px] rounded-md bg-rak hover:brightness-110 text-white font-semibold text-base flex items-center justify-center gap-2">
+                        <span>Buka aplikasi</span>
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                     </a>
                 </div>
