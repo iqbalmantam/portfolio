@@ -1,6 +1,6 @@
 # portfolio
 
-Landing page portofolio aplikasi Iqbal Mantam: 22 aplikasi untuk asesmen psikometri, rekrutmen, analisis data, bisnis, logistik, dan tools kreatif.
+Landing page portofolio aplikasi Iqbal Mantam: 24 aplikasi untuk asesmen psikometri, rekrutmen, analisis data, bisnis, logistik, dan tools kreatif.
 
 Live: https://iqbalmantam.github.io/portfolio/
 
